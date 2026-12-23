@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node / Next
+node_modules/
+.next/
+out/
+
+# Env
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling caches
+*.tsbuildinfo
+.pytest_cache/
+*.egg-info/
+
+# Local agent state
+.freebuff/

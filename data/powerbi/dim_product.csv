@@ -1,0 +1,21 @@
+product_id,product_name,category,subcategory
+AC-501,Halo Charging Dock,Accessories,Charging
+AC-502,Orbit Travel Organizer,Accessories,Travel
+AC-503,Vertex Laptop Sleeve,Accessories,Sleeves
+AC-504,Pivot Cable Kit,Accessories,Cables
+AP-401,Northwind Parka,Apparel,Outerwear
+AP-402,Everyday Merino Tee,Apparel,Tops
+AP-403,Trail Running Shoes,Apparel,Footwear
+AP-404,Metro Tote Bag,Apparel,Bags
+EL-101,Aurora 4K Monitor,Electronics,Displays
+EL-102,Pulse Wireless Earbuds,Electronics,Audio
+EL-103,Nimbus Smart Projector,Electronics,Projectors
+EL-104,Flux Mechanical Keyboard,Electronics,Peripherals
+FU-201,Harbor Modular Sofa,Furniture,Living Room
+FU-202,Cove Coffee Table,Furniture,Tables
+FU-203,Loft Bookshelf,Furniture,Storage
+FU-204,Terra Dining Set,Furniture,Dining
+OS-301,Everline Standing Desk,Office Supplies,Desks
+OS-302,Arc Ergonomic Chair,Office Supplies,Seating
+OS-303,Lumen Desk Lamp,Office Supplies,Lighting
+OS-304,Grid Notebook Set,Office Supplies,Stationery

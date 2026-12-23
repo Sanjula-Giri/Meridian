@@ -1,0 +1,49 @@
+/* Meridian Growth - Power BI measures
+   Create a blank table named _Measures, then add each measure below.
+   All measures use the cleaned star schema in this folder. */
+
+/* Total Revenue | Format: $#,##0 | Net revenue after discounts. */
+Total Revenue = SUM(fact_sales[revenue])
+
+/* Total Profit | Format: $#,##0 | Gross profit after cost of goods. */
+Total Profit = SUM(fact_sales[profit])
+
+/* Profit Margin % | Format: 0.0% | Gross profit divided by net revenue. */
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue])
+
+/* Total Orders | Format: #,##0 | Distinct order count. */
+Total Orders = DISTINCTCOUNT(fact_sales[order_id])
+
+/* Units Sold | Format: #,##0 | Total units across all order lines. */
+Units Sold = SUM(fact_sales[quantity])
+
+/* Average Order Value | Format: $#,##0 | Net revenue per distinct order. */
+Average Order Value = DIVIDE([Total Revenue], [Total Orders])
+
+/* Discount Rate % | Format: 0.0% | Discount amount as a share of gross sales. */
+Discount Rate % = DIVIDE(SUM(fact_sales[discount_amount]), SUM(fact_sales[gross_sales]))
+
+/* Target Revenue | Format: $#,##0 | Sum of the monthly regional targets in context. */
+Target Revenue = SUM(fact_targets[target_revenue])
+
+/* Target Attainment % | Format: 0.0% | Net revenue divided by target revenue. */
+Target Attainment % = DIVIDE([Total Revenue], [Target Revenue])
+
+/* Revenue YoY % | Format: 0.0%;-0.0%;0.0% | Year-over-year revenue growth using the date table. */
+Revenue YoY % =
+VAR CurrentRevenue = [Total Revenue]
+VAR PriorRevenue =
+    CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(dim_date[Date]))
+RETURN
+    DIVIDE(CurrentRevenue - PriorRevenue, PriorRevenue)
+
+/* Profit YoY % | Format: 0.0%;-0.0%;0.0% | Year-over-year gross profit growth using the date table. */
+Profit YoY % =
+VAR CurrentProfit = [Total Profit]
+VAR PriorProfit =
+    CALCULATE([Total Profit], SAMEPERIODLASTYEAR(dim_date[Date]))
+RETURN
+    DIVIDE(CurrentProfit - PriorProfit, PriorProfit)
+
+/* Gross Profit per Unit | Format: $#,##0.00 | Average gross profit earned per unit sold. */
+Gross Profit per Unit = DIVIDE([Total Profit], [Units Sold])

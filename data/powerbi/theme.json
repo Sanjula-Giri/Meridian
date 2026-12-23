@@ -1,0 +1,84 @@
+{
+  "name": "Meridian Growth",
+  "dataColors": [
+    "#1F7A5C",
+    "#E09A3E",
+    "#3C6FA8",
+    "#D2604E",
+    "#7A5EA6",
+    "#3D8B6D",
+    "#8B9A93"
+  ],
+  "foreground": "#1B2B25",
+  "foregroundNeutralSecondary": "#667A72",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F3F5F1",
+  "backgroundNeutral": "#E7ECE8",
+  "tableAccent": "#1F7A5C",
+  "good": "#1F7A5C",
+  "neutral": "#E09A3E",
+  "bad": "#C85447",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#16241F"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#16241F"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#40534B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#16241F"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DFE6E0"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#16241F"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "alignment": "left"
+          }
+        ]
+      }
+    }
+  }
+}

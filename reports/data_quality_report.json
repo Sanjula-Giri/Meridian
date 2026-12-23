@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-23T12:21:11+00:00",
+  "source_file": "data/raw/regional_sales_raw.csv",
+  "output_file": "data/processed/regional_sales_cleaned.csv",
+  "raw_rows": 8382,
+  "raw_columns": 18,
+  "removed_rows": 84,
+  "final_rows": 8298,
+  "final_columns": 30,
+  "steps": [
+    {
+      "step": "Remove duplicate records",
+      "action": "Removed 40 exact duplicate rows from the export.",
+      "rows_affected": 40
+    },
+    {
+      "step": "Standardise text and recover regions",
+      "action": "Trimmed whitespace and normalised casing on 48 rows, then filled 28 missing regions from the state-to-region lookup.",
+      "rows_affected": 76
+    },
+    {
+      "step": "Validate and repair dates",
+      "action": "Dropped 20 rows with invalid order dates and repaired 12 missing or impossible ship dates.",
+      "rows_affected": 32
+    },
+    {
+      "step": "Validate quantities",
+      "action": "Dropped 24 rows with zero, negative, fractional, or missing quantity.",
+      "rows_affected": 24
+    },
+    {
+      "step": "Impute missing prices and costs",
+      "action": "Filled 12 missing unit prices and 22 missing unit costs with the median for each product.",
+      "rows_affected": 34
+    },
+    {
+      "step": "Correct price outliers",
+      "action": "Replaced 10 unit prices that were more than 2.5x, or less than 0.4x, the median price for the same product.",
+      "rows_affected": 10
+    },
+    {
+      "step": "Normalise and impute discounts",
+      "action": "Reset 18 discounts outside 0-50% to missing, then filled 43 missing discounts with the category-channel median.",
+      "rows_affected": 61
+    },
+    {
+      "step": "Recalculate financial and calendar fields",
+      "action": "Recomputed gross sales, discount amount, net revenue, total cost, profit, and profit margin from cleaned inputs; added year, quarter, month, and shipping days.",
+      "rows_affected": 8298
+    }
+  ],
+  "checks": {
+    "missing_values": 0,
+    "duplicate_line_ids": 0,
+    "negative_revenue_rows": 0,
+    "invalid_margin_rows": 0,
+    "date_range": "2023-01-02 to 2026-12-31",
+    "unique_orders": 4626,
+    "unique_products": 20,
+    "regions": [
+      "Midwest",
+      "Northeast",
+      "Southeast",
+      "Southwest",
+      "West"
+    ]
+  }
+}
