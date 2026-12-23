@@ -1,0 +1,98 @@
+{
+  "label": "SYNTHETIC",
+  "warning": "Synthetic data for demonstration and testing only. Not real sales data.",
+  "generated_by": "src/generate_sample.py",
+  "generated_at": "2026-12-23T12:58:46+00:00",
+  "seed": 42,
+  "period": {
+    "start_date": "2023-01-01",
+    "end_date": "2025-12-31"
+  },
+  "raw_file": "data/raw/synthetic_sales_raw.csv",
+  "currency": "USD",
+  "raw_rows": 20250,
+  "raw_columns": 20,
+  "columns": [
+    "order_id",
+    "order_date",
+    "ship_date",
+    "region",
+    "state",
+    "city",
+    "customer_id",
+    "segment",
+    "product_id",
+    "category",
+    "sub_category",
+    "sales_rep",
+    "quantity",
+    "unit_price",
+    "discount",
+    "cost",
+    "sales",
+    "profit",
+    "product_name",
+    "data_source"
+  ],
+  "expected_fields": [
+    "order_id",
+    "order_date",
+    "ship_date",
+    "region",
+    "state",
+    "city",
+    "customer_id",
+    "segment",
+    "product_id",
+    "category",
+    "sub_category",
+    "sales_rep",
+    "quantity",
+    "unit_price",
+    "discount",
+    "cost",
+    "sales",
+    "profit"
+  ],
+  "optional_fields": [
+    "product_name",
+    "data_source"
+  ],
+  "counts": {
+    "base_order_lines_generated": 19940,
+    "repeat_pair_lines_added": 60,
+    "clean_lines_before_defects": 20000,
+    "exact_duplicate_rows_appended": 250,
+    "raw_rows": 20250,
+    "expected_quarantined_rows": 165,
+    "expected_clean_fact_rows": 19835
+  },
+  "injected_defects": {
+    "missing_order_date": 25,
+    "invalid_order_date": 20,
+    "missing_region": 80,
+    "missing_sales": 40,
+    "missing_ship_date": 50,
+    "invalid_ship_date": 15,
+    "missing_discount": 30,
+    "missing_cost": 15,
+    "region_variant": 450,
+    "negative_quantity_return": 60,
+    "sales_mismatch": 75
+  },
+  "entities": {
+    "products": 34,
+    "customers": 500,
+    "sales_reps": 13,
+    "regions": 5,
+    "cities": 30,
+    "states": 24
+  },
+  "notes": [
+    "data_source is SYNTHETIC on every row.",
+    "cost is total line cost; sales = quantity * unit_price * (1 - discount); profit = sales - cost.",
+    "Negative quantities are possible returns and must not be removed without approval.",
+    "Defect groups are disjoint. Exact duplicates must be removed before counting other issues.",
+    "Missing cost rows keep their original profit value; they are not checkable for profit = sales - cost."
+  ]
+}

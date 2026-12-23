@@ -1,0 +1,162 @@
+# Configuration for the Regional Sales Performance Analysis project.
+# Values marked "assumed" are recorded in docs/assumptions.md and need approval.
+
+project:
+  name: "Regional Sales Performance Analysis"
+  data_label: "SYNTHETIC"
+  currency: "USD"
+  currency_symbol: "$"
+  fiscal_year_start: "01-01"   # month-day; assumed calendar year
+  profit_margin_definition: "profit / sales"
+date_format: "%Y-%m-%d"        # expected ISO date format in the raw export
+
+paths:
+  raw_file: "data/raw/synthetic_sales_raw.csv"
+  raw_metadata: "data/raw/synthetic_sales_raw.metadata.json"
+  processed_dir: "data/processed"
+  rejected_file: "data/processed/rejected.csv"
+  reports_dir: "reports"
+  data_quality_report: "reports/data_quality.md"
+  figures_dir: "reports/figures"
+  docs_dir: "docs"
+  notebooks_dir: "notebooks"
+  powerbi_dir: "powerbi"
+
+# The 18 fields required by the build plan.
+expected_fields:
+  - order_id
+  - order_date
+  - ship_date
+  - region
+  - state
+  - city
+  - customer_id
+  - segment
+  - product_id
+  - category
+  - sub_category
+  - sales_rep
+  - quantity
+  - unit_price
+  - discount
+  - cost
+  - sales
+  - profit
+
+# Extra descriptive fields present in the synthetic export.
+optional_fields:
+  - product_name
+  - data_source
+
+# Source file column name -> canonical field name.
+# Change the left side to map a real export. The synthetic file already uses canonical names.
+column_mapping:
+  order_id: order_id
+  order_date: order_date
+  ship_date: ship_date
+  region: region
+  state: state
+  city: city
+  customer_id: customer_id
+  segment: segment
+  product_id: product_id
+  category: category
+  sub_category: sub_category
+  sales_rep: sales_rep
+  quantity: quantity
+  unit_price: unit_price
+  discount: discount
+  cost: cost
+  sales: sales
+  profit: profit
+  product_name: product_name
+  data_source: data_source
+
+# Canonical region -> accepted spelling variants.
+# Cleaning normalises by trimming, lower-casing, and removing spaces and hyphens.
+region_variants:
+  West:
+    - "West"
+    - "west"
+    - "WEST"
+    - " West "
+  Midwest:
+    - "Midwest"
+    - "Mid-West"
+    - "mid west"
+    - "MIDWEST"
+  Northeast:
+    - "Northeast"
+    - "North East"
+    - "north east"
+    - "NORTH EAST"
+  Southeast:
+    - "Southeast"
+    - "South East"
+    - "south east"
+    - "SOUTH EAST"
+  Southwest:
+    - "Southwest"
+    - "South West"
+    - "southwest"
+    - "SOUTHWEST"
+
+# Seed and injected issues for the synthetic raw export (Phase 1).
+synthetic:
+  seed: 42
+  start_date: "2023-01-01"
+  end_date: "2025-12-31"
+  base_order_lines: 19940
+  repeat_pair_lines: 60
+  exact_duplicate_rows: 250
+  defects:
+    missing_order_date: 25
+    invalid_order_date: 20
+    missing_region: 80
+    missing_sales: 40
+    missing_ship_date: 50
+    invalid_ship_date: 15
+    missing_discount: 30
+    missing_cost: 15
+    region_variant: 450
+    negative_quantity_return: 60
+    sales_mismatch: 75
+
+# Questions printed at the end of reports/data_quality.md and tracked in docs/assumptions.md.
+open_questions:
+  - id: Q1
+    topic: "Currency"
+    question: "Is USD the correct reporting currency? The build currently uses USD."
+  - id: Q2
+    topic: "Fiscal year"
+    question: "Does the fiscal year start on 1 January? Give the start month and day if it differs."
+  - id: Q3
+    topic: "Regions"
+    question: "Are the five regions (West, Midwest, Northeast, Southeast, Southwest) and the state-to-region map correct?"
+  - id: Q4
+    topic: "Sales targets"
+    question: "Do real sales targets exist? If not, should Phase 4 omit FactTarget and Target Attainment, or use a clearly labelled synthetic target file?"
+  - id: Q5
+    topic: "Negative quantities"
+    question: "Should negative quantities be kept as returns (they reduce sales and profit), or quarantined as errors? The generator created 60 negative-quantity lines for approval."
+  - id: Q6
+    topic: "Cost definition"
+    question: "Does the cost field mean total cost for the order line? The build defines profit = sales - cost. If cost is a unit cost, confirm the profit formula."
+  - id: Q7
+    topic: "Discount scale"
+    question: "Is discount a fraction from 0 to 1, or a percent from 0 to 100? The synthetic file uses a 0 to 1 fraction."
+  - id: Q8
+    topic: "Missing values outside quarantine rules"
+    question: "The plan quarantines rows with a missing order date, region, or sales. How should Phase 2 treat the other missing values (ship date, discount, cost)? Options are impute, flag, or quarantine."
+  - id: Q9
+    topic: "Extra columns"
+    question: "Are the extra descriptive fields product_name and data_source acceptable? data_source labels every row as SYNTHETIC."
+  - id: Q10
+    topic: "Legacy workspace files"
+    question: "The earlier backend, frontend, reports, and data/raw/regional_sales_raw.csv files are still in the workspace. Should I keep them beside the new build, archive them, or remove them?"
+  - id: Q11
+    topic: "Power BI PBIP scaffold"
+    question: "No powerbi/RegionalSales.pbip scaffold exists yet. Please save a blank report in Power BI Desktop as powerbi/RegionalSales.pbip before Phase 5, or confirm that the build should stop at build_guide.md."
+  - id: Q12
+    topic: "Sales mismatch handling"
+    question: "Some rows have a recorded sales value that differs from quantity x unit_price x (1 - discount). Should Phase 2 correct sales to the formula, flag the rows without changing them, or quarantine them?"
